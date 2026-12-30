@@ -3,7 +3,7 @@
 var CFG = window.CFG || {};
 var D = window.SITE;
 var L = 'ar';
-try { L = localStorage.getItem('pf_lang') || 'ar'; } catch (e) {}
+try { L = localStorage.getItem('pf_lang2') || 'en'; } catch (e) {}
 var qs = new URLSearchParams(location.search);
 if (qs.get('lang') === 'en' || qs.get('lang') === 'ar') L = qs.get('lang');
 
@@ -566,7 +566,7 @@ document.addEventListener('input', function (e) {
 });
 document.addEventListener('submit', function (e) { if (e.target.id === 'bf') { e.preventDefault(); submitBooking(e.target); } });
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSheet(); });
-$('#langBtn').addEventListener('click', function () { L = L === 'ar' ? 'en' : 'ar'; try { localStorage.setItem('pf_lang', L); } catch (x) {} S.vlang = null; S.slots = S.slots; render({ keepScroll: true, transition: true }); });
+$('#langBtn').addEventListener('click', function () { L = L === 'ar' ? 'en' : 'ar'; try { localStorage.setItem('pf_lang2', L); } catch (x) {} S.vlang = null; S.slots = S.slots; render({ keepScroll: true, transition: true }); });
 $('#menuBtn').addEventListener('click', function () { var n = $('#nav'), o = !n.classList.contains('open'); n.classList.toggle('open', o); this.setAttribute('aria-expanded', String(o)); });
 $('#sheetClose').addEventListener('click', closeSheet);
 $('#sheet').addEventListener('click', function (e) { if (e.target === this) closeSheet(); });
