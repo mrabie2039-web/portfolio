@@ -3,7 +3,7 @@
 var CFG = window.CFG || {};
 var D = window.SITE;
 var L = 'ar';
-try { L = localStorage.getItem('pf_lang') || (navigator.language && /^ar/i.test(navigator.language) ? 'ar' : (navigator.language ? 'en' : 'ar')); } catch (e) {}
+try { L = localStorage.getItem('pf_lang') || 'ar'; } catch (e) {}
 var qs = new URLSearchParams(location.search);
 if (qs.get('lang') === 'en' || qs.get('lang') === 'ar') L = qs.get('lang');
 
