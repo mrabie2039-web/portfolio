@@ -1,0 +1,16 @@
+# Builds a private preview copy (hash routes, relative paths) from dist/.
+import shutil, os, re
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+D, P = os.path.join(R, 'dist'), os.path.join(R, 'preview')
+shutil.rmtree(P, ignore_errors=True)
+shutil.copytree(D, P, ignore=shutil.ignore_patterns('admin'))
+f = os.path.join(P, 'index.html'); s = open(f, encoding='utf-8').read()
+s = s.replace('href="/assets/', 'href="assets/').replace('src="/assets/', 'src="assets/')
+s = s.replace('</title>', '</title>\n<meta name="claude:search" content="A bilingual Arabic and English portfolio of business management systems, with project pages, walkthrough videos, screenshots, live trials, a cost calculator and a call booking form.">', 1)
+s = re.sub(r'\?v=[0-9a-f]+', '', s)
+s = s.replace('<script', '<script>window.HASHMODE=1</script>\n<script', 1)
+open(f, 'w', encoding='utf-8').write(s)
+print(sum(len(fs) for _, _, fs in os.walk(P)), 'files')
+shutil.rmtree(os.path.join(P, 'demo'), ignore_errors=True)
+d = os.path.join(P, 'assets', 'data.js'); s = open(d, encoding='utf-8').read()
+s = s.replace('"/demo/riser/"', '"https://riser-erp-app.pages.dev"'); open(d, 'w', encoding='utf-8').write(s)
